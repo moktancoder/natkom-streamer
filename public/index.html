@@ -1,0 +1,160 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Natkom Streamer</title>
+<link rel="icon" type="image/svg+xml" href="/logo.svg">
+<style>
+:root{--bg:#f0f6ff;--panel:#fff;--ink:#0f2542;--mut:#5b7191;--line:#d4e0f2;--acc:#1557c0;--acc2:#0d3f8f;--tint:#eaf2ff;--live:#d32f2f;--wait:#d98a00}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 "Segoe UI",system-ui,sans-serif}
+header{display:flex;gap:16px;align-items:center;padding:10px 24px;background:linear-gradient(90deg,#0b3a85,#1557c0 60%,#1f78e6);color:#fff;box-shadow:0 2px 8px #0b3a8540}
+.brand{display:flex;align-items:center;gap:10px;flex:1}.brand img{width:34px;height:34px;display:block}header h1{margin:0;font-size:19px;font-weight:700;letter-spacing:.2px}
+nav{display:flex;gap:4px}nav button{background:none;border:0;padding:6px 12px;color:#cfe1ff;font:inherit;cursor:pointer;border-bottom:2px solid transparent}nav button:hover{color:#fff}nav button.on{color:#fff;border-color:#fff}
+#me{color:#cfe1ff}header button.b{background:transparent;color:#fff;border-color:#ffffff80}header button.b:hover{background:#ffffff22;border-color:#fff}
+main{padding:24px;max-width:1300px;margin:auto}.bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.bar h2{margin:0;font-size:20px;color:var(--acc2)}
+table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);box-shadow:0 1px 4px #0f254214}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--acc2);background:var(--tint);font-weight:600;font-size:13px}tbody tr:hover{background:#f6faff}
+code{font-family:ui-monospace,Consolas,monospace;font-size:12.5px;word-break:break-all}td div+div{margin-top:4px}
+.tag{display:inline-block;padding:0 7px;border:1px solid #bcd3f3;background:var(--tint);border-radius:10px;font-size:12px;color:var(--acc2);margin-right:6px}
+button.b{padding:6px 12px;border:1px solid #bcd0ee;border-radius:5px;background:#fff;color:var(--acc2);font:inherit;cursor:pointer}
+button.b:hover{border-color:var(--acc);background:var(--tint)}button.p{background:var(--acc);border-color:var(--acc);color:#fff}button.p:hover{background:var(--acc2);border-color:var(--acc2)}
+button.d{color:var(--live)}button.d:hover{border-color:var(--live);background:#fff3f3}:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.st{display:inline-flex;align-items:center;gap:6px;font-weight:600}.st i{width:9px;height:9px;border-radius:50%;background:var(--mut)}
+.st.wait i{background:var(--wait)}.st.on{color:var(--live)}.st.on i{background:var(--live);animation:pulse 1.4s infinite}
+@media(prefers-reduced-motion:reduce){.st.on i{animation:none}}@keyframes pulse{50%{opacity:.35}}
+.act{display:flex;gap:6px;flex-wrap:wrap}.empty{padding:36px;text-align:center;color:var(--mut);background:var(--panel);border:1px dashed #b6cbea}
+dialog{border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);width:min(760px,95vw);max-height:92vh;padding:20px;box-shadow:0 20px 50px #0b3a8545}
+dialog::backdrop{background:#0b254a78}form{display:grid;gap:12px}
+label{display:grid;gap:4px;font-weight:600;font-size:13px}
+input[type=text],input[type=password],input[type=number],select{width:100%;padding:8px 10px;border:1px solid #bcd0ee;border-radius:5px;background:#fff;color:inherit;font:inherit}
+input[type=text]:focus,input[type=password]:focus,input[type=number]:focus,select:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px #1557c033}
+select option{color:#000}fieldset.ep{border:1px solid var(--line);border-radius:6px;padding:12px;margin:0;position:relative;background:#fafcff}
+fieldset legend{font-weight:700;padding:0 6px;color:var(--acc2)}.g{display:grid;grid-template-columns:1fr 1fr;gap:10px}.g .w{grid-column:1/-1}
+.rm{position:absolute;right:10px;top:-14px;background:var(--panel)}.hint{color:var(--mut);font-weight:400;font-size:12.5px}
+.row{display:flex;gap:8px;justify-content:flex-end}.ck{display:flex;gap:6px;align-items:center;font-weight:400}.ck input{width:auto}
+pre{background:#0b1f3d;color:#d6e4fa;padding:12px;max-height:360px;overflow:auto;font-size:12px;white-space:pre-wrap;margin:0 0 12px;border-radius:5px}
+#toast{position:fixed;bottom:20px;right:20px;background:var(--acc2);color:#fff;padding:10px 16px;border-radius:5px;display:none;box-shadow:0 4px 14px #0b3a8559}
+@media(max-width:560px){.g{grid-template-columns:1fr}header{flex-wrap:wrap}}
+</style></head><body>
+<header><div class="brand"><img src="/logo.svg" alt=""><h1>Natkom Streamer</h1></div><nav><button id="tS" class="on">Streams</button><button id="tU" hidden>Users</button></nav><span id="me"></span><button class="b" id="out">Sign out</button></header>
+<main><section id="vS"></section><section id="vU" hidden></section></main>
+<datalist id="ifs"></datalist>
+<dialog id="dS"><form id="fS"><h2 id="dT" style="margin:0">Add stream</h2>
+<div class="g"><label>Name<input type="text" name="name" required></label>
+<label class="ck" style="align-self:end"><input type="checkbox" name="autoRestart"> Restart automatically if it stops</label></div>
+<div id="eps"></div>
+<div><button type="button" class="b" id="addO">Add output</button> <span class="hint">Each output can use a different protocol and rendition.</span></div>
+<div class="row"><button type="button" class="b" id="cS">Cancel</button><button class="b p">Save stream</button></div></form></dialog>
+<dialog id="dL"><h2 style="margin:0 0 10px">Stream log</h2><pre id="lg"></pre><div class="row"><button class="b" id="cL">Close</button></div></dialog>
+<dialog id="dU"><form id="fU"><h2 style="margin:0">Add user</h2>
+<label>Username<input type="text" name="username" required></label><label>Password<input type="password" name="password" minlength="6" required></label>
+<label>Role<select name="role"></select></label><div class="row"><button type="button" class="b" id="cU">Cancel</button><button class="b p">Create user</button></div></form></dialog>
+<dialog id="dP"><h2 style="margin:0 0 10px">HLS preview</h2><video id="vid" controls muted autoplay style="width:100%;background:#000"></video><p class="hint" id="pu"></p><div class="row"><button class="b" id="cP">Close</button></div></dialog>
+<div id="toast" role="status"></div>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ROLES=['admin','operator','technician','viewer'],PORTS={udp:5000,mpegts:5001,rtmp:1935,srt:9000,hls:8081};
+const PNAME={udp:'UDP',mpegts:'MPEG-TS (TCP)',rtmp:'RTMP',srt:'SRT',hls:'HLS'};
+let ME,STREAMS=[],EDIT=null,FORM,toastT;
+const toast=m=>{const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toastT);toastT=setTimeout(()=>t.style.display='none',3500)};
+async function api(u,m='GET',b){const r=await fetch(u,{method:m,headers:{'Content-Type':'application/json'},body:b?JSON.stringify(b):undefined});
+ if(r.status===401){location='/login.html';throw 0}const j=await r.json().catch(()=>({}));if(!r.ok){toast(j.error||'Request failed');throw new Error(j.error)}return j}
+const can=p=>ME.perms.includes(p);
+
+// ---- endpoint rules ----
+const MODES=(p,d)=>d==='in'
+ ?(p==='udp'?[['listen','Unicast: receive on a local interface'],['multicast','Multicast: join a group on a network card']]:p==='hls'?[['connect','Pull playlist from a URL']]:[['listen','Listen: sender pushes to this server'],['connect','Pull: fetch from a remote server']])
+ :(p==='udp'?[['connect','Unicast: send to one host'],['multicast','Multicast: any PC can receive (no fixed host)']]:p==='hls'?[['listen','Serve locally: clients pull'],['connect','Push to a remote server (HTTP PUT)']]:[['connect','Push: send to a remote server'],['listen','Listen: clients pull from this server']]);
+const defHost=m=>m==='listen'?'0.0.0.0':m==='multicast'?'239.255.10.10':'127.0.0.1';
+const FAM={udp:'u',srt:'u',mpegts:'t',rtmp:'t',hls:'t'};   // SRT shares UDP's port space; RTMP/TCP/HLS share TCP's
+function freePort(p){const used=new Set(),add=e=>{if(e&&e.mode==='listen'&&e.port&&FAM[e.protocol]===FAM[p])used.add(+e.port)};
+ STREAMS.forEach(s=>{add(s.input);s.outputs.forEach(add)});if(FORM){add(FORM.input);(FORM.outputs||[]).forEach(add)}let n=PORTS[p];while(used.has(n))n++;return n}
+function newEp(p,d,keep={}){const m=MODES(p,d)[0][0];return{...keep,protocol:p,mode:m,host:defHost(m),iface:'',port:m==='listen'?freePort(p):PORTS[p],path:p==='rtmp'?'live/stream':'',url:'',params:'',streamid:''}}
+function epHTML(e,d,k){
+ const L=e.mode==='listen',url=e.protocol==='hls'&&e.mode==='connect',v=x=>esc(e[x]);
+ return`<fieldset class="ep" data-d="${d}" data-k="${k}"><legend>${d==='in'?'Input':'Output '+(k+1)}</legend>
+ ${d==='out'&&FORM.outputs.length>1?'<button type="button" class="b d rm">Remove</button>':''}<div class="g">
+ <label>Protocol<select name="protocol">${Object.keys(PNAME).filter(p=>d==='out'||true).map(p=>`<option value="${p}" ${p===e.protocol?'selected':''}>${PNAME[p]}</option>`).join('')}</select></label>
+ <label>Mode<select name="mode">${MODES(e.protocol,d).map(([a,b])=>`<option value="${a}" ${a===e.mode?'selected':''}>${b}</option>`).join('')}</select></label>
+ ${url?`<label class="w">Playlist URL<input type="text" name="url" value="${v('url')}" placeholder="https://host/live/index.m3u8"></label>`:
+ e.protocol==='hls'&&e.mode==='connect'?'':`<label>${L?'Local interface / bind address':e.mode==='multicast'?(d==='in'?'Multicast group to receive <span class="hint">(224-239.x.x.x, the same address the sender transmits to)</span>':'Multicast group <span class="hint">(224-239.x.x.x: every PC that joins it receives the stream)</span>'):'Remote host'}<input type="text" name="host" list="${L?'ifs':''}" value="${v('host')}"></label>
+ <label>Port${e.protocol==='hls'?' <span class="hint">(blank = this server, /hls)</span>':''}<input type="number" name="port" min="1" max="65535" value="${e.port||''}"></label>
+ ${e.protocol==='rtmp'?`<label class="w">App / stream key<input type="text" name="path" value="${v('path')}" placeholder="live/stream"></label>`:''}
+ ${e.protocol==='srt'?`<label class="w">Stream ID <span class="hint">(optional, e.g. stream, or publish:stream for MediaMTX)</span><input type="text" name="streamid" value="${v('streamid')}" placeholder="stream"></label>`:''}
+ ${e.protocol==='udp'&&!(d==='in'&&e.mode==='listen')?`<label class="w"><span>${d==='in'?'Receive':'Send'} through network card (local IP) ${e.mode==='multicast'?'<b style="color:var(--live)">(required)</b>':''}</span><span class="hint">(${e.mode==='multicast'?'pick':'optional: pick'} the Ethernet adapter's IP, e.g. 192.168.50.1, or type any IP of this PC${e.mode==='multicast'||d==='in'?'':'; the remote host above is then the other PC, e.g. 192.168.50.2'})</span><input type="text" name="iface" list="ifs" value="${v('iface')}" placeholder="${e.mode==='multicast'?'choose an IP':'leave empty = automatic'}"></label>`:''}`}
+ ${d==='out'&&e.protocol==='hls'&&e.mode==='connect'?`<label class="w">Push URL (.m3u8)<input type="text" name="url" value="${v('url')}" placeholder="http://host/live/index.m3u8"></label>`:''}
+ ${e.protocol==='hls'&&e.mode==='listen'?`<label class="w">Bind address<input type="text" name="host" list="ifs" value="${v('host')}"></label>`:''}
+ <label class="w">Extra options <span class="hint">(optional, e.g. latency=200&amp;passphrase=...)</span><input type="text" name="params" value="${v('params')}"></label>
+ ${d==='out'?`<label class="w">Transcode<select name="rendition">${ME.presets.map(r=>`<option ${r===e.rendition?'selected':''}>${r}</option>`).join('')}</select></label>`:''}
+ </div></fieldset>`}
+function loadIfs(){api('/api/interfaces').then(l=>$('#ifs').innerHTML=l.map(i=>`<option value="${esc(i.address)}">${esc(i.name)}</option>`).join('')).catch(()=>{})}
+function drawForm(){$('#eps').innerHTML=epHTML(FORM.input,'in',0)+FORM.outputs.map((o,i)=>epHTML(o,'out',i)).join('')}
+function readEp(el,prev){const o={...prev};el.querySelectorAll('[name]').forEach(n=>o[n.name]=n.value);return o}
+function readForm(){const f=$('#fS');FORM.name=f.name.value;FORM.autoRestart=f.autoRestart.checked;
+ FORM.input=readEp($('.ep[data-d=in]'),FORM.input);FORM.outputs=[...document.querySelectorAll('.ep[data-d=out]')].map((el,i)=>readEp(el,FORM.outputs[i]))}
+$('#eps').onchange=e=>{const n=e.target.name,el=e.target.closest('.ep');if(!el)return;readForm();
+ const d=el.dataset.d,k=+el.dataset.k,ep=d==='in'?FORM.input:FORM.outputs[k];
+ if(n==='protocol'){const x=newEp(ep.protocol,d,{id:ep.id,rendition:ep.rendition});d==='in'?FORM.input=x:FORM.outputs[k]=x;drawForm()}
+ if(n==='mode'){ep.host=defHost(ep.mode);if(ep.mode==='listen')ep.port=freePort(ep.protocol);drawForm()}};
+$('#eps').onclick=e=>{if(e.target.classList.contains('rm')){readForm();FORM.outputs.splice(+e.target.closest('.ep').dataset.k,1);drawForm()}};
+$('#addO').onclick=()=>{readForm();FORM.outputs.push(newEp('udp','out',{rendition:'source'}));FORM.outputs.at(-1).port=6000+FORM.outputs.length-1;drawForm()};
+function openForm(s){EDIT=s||null;$('#dT').textContent=s?'Edit stream':'Add stream';
+ FORM=s?{name:s.name,autoRestart:s.autoRestart,input:{...s.input},outputs:s.outputs.map(o=>({...o}))}
+  :{name:'',autoRestart:true,input:newEp('srt','in'),outputs:[newEp('udp','out',{rendition:'source'})]};
+ FORM.outputs.forEach(o=>o.rendition=o.rendition||'source');
+ $('#fS').name.value=FORM.name;$('#fS').autoRestart.checked=FORM.autoRestart;drawForm();$('#dS').showModal()}
+$('#fS').onsubmit=async e=>{e.preventDefault();readForm();
+ try{EDIT?await api('/api/streams/'+EDIT.id,'PUT',FORM):await api('/api/streams','POST',FORM);$('#dS').close();loadStreams()}catch{}};
+
+// ---- streams list ----
+async function loadStreams(){STREAMS=await api('/api/streams');renderStreams()}
+const tag=e=>`<span class="tag">${PNAME[e.protocol]} ${e.mode==='listen'?'listen':e.mode==='multicast'?'multicast':'connect'}</span>`;
+const ST={stopped:'Stopped',waiting:'Waiting for input',live:'Live',retrying:'Input lost, retrying',stopping:'Stopping…'};
+const OS={running:'running',starting:'starting',retrying:'restarting',idle:'waiting for input',error:'failed',stopped:''};
+function renderStreams(){
+ const rows=STREAMS.map(s=>`<tr><td><b>${esc(s.name)}</b></td>
+ <td>${tag(s.input)}<code>${esc(s.inputDesc)}</code></td>
+ <td>${s.outputs.map((o,i)=>`<div>${tag(o)}<span class="tag">${esc(o.rendition||'source')}</span><code>${esc(s.outputDesc[i])}</code>
+  ${o.protocol==='hls'&&o.mode==='listen'?`<button class="b" data-a="play" data-url="${esc(s.outputDesc[i])}">Preview</button>`:''}
+  ${s.running&&OS[s.outState[i]]?`<span class="hint">${OS[s.outState[i]]}${['retrying','error'].includes(s.outState[i])&&s.outErr[i]?': '+esc(s.outErr[i].slice(0,90)):''}</span>`:''}</div>`).join('')}</td>
+ <td><span class="st ${s.state==='live'?'on':['waiting','retrying','stopping'].includes(s.state)?'wait':''}"><i></i>${ST[s.state]||s.state}</span>
+  ${s.endMsg?`<div class="hint" style="color:var(--live)">${esc(s.endMsg.slice(0,160))}</div>`:''}
+  ${['waiting','retrying'].includes(s.state)&&s.inErr?`<div class="hint">${esc(s.inErr.slice(0,120))}</div>`:''}</td>
+ <td><div class="act">${can('stream:control')?(s.state==='stopped'?`<button class="b p" data-a="start" data-id="${s.id}">Start</button>`:
+  `<button class="b" data-a="stop" data-id="${s.id}" ${s.state==='stopping'?'disabled':''}>Stop</button><button class="b" data-a="restart" data-id="${s.id}" ${s.state==='stopping'?'disabled':''}>Restart</button>`):''}
+ <button class="b" data-a="log" data-id="${s.id}">Log</button>${can('stream:write')?`<button class="b" data-a="edit" data-id="${s.id}">Edit</button><button class="b d" data-a="del" data-id="${s.id}">Delete</button>`:''}</div></td></tr>`).join('');
+ $('#vS').innerHTML=`<div class="bar"><h2>Streams</h2>${can('stream:write')?'<button class="b p" id="add">Add stream</button>':''}</div>`+
+ (STREAMS.length?`<table><thead><tr><th>Stream</th><th>Input</th><th>Outputs</th><th>Status</th><th></th></tr></thead><tbody>${rows}</tbody></table>`:
+ `<div class="empty">No streams yet.${can('stream:write')?' Add a stream to start relaying.':''}</div>`)}
+$('#vS').onclick=async e=>{if(e.target.id==='add')return openForm();
+ const b=e.target.closest('button[data-a]');if(!b)return;const id=b.dataset.id,s=STREAMS.find(x=>x.id===id);
+ if(b.dataset.a==='play')return play(b.dataset.url);
+ if(['start','stop','restart'].includes(b.dataset.a)){document.querySelectorAll('#vS button').forEach(x=>x.disabled=true);
+  try{await api(`/api/streams/${id}/${b.dataset.a}`,'POST')}catch{}loadStreams()}
+ if(b.dataset.a==='edit')openForm(s);
+ if(b.dataset.a==='del'&&confirm(`Delete "${s.name}"?`)){await api('/api/streams/'+id,'DELETE');loadStreams()}
+ if(b.dataset.a==='log'){$('#lg').textContent=(await api(`/api/streams/${id}/log`)).join('\n')||'No log output yet.';$('#dL').showModal()}};
+let HLSJS;
+async function play(url){const v=$('#vid');$('#pu').textContent=url;$('#dP').showModal();
+ if(v.canPlayType('application/vnd.apple.mpegurl')){v.src=url;return v.play().catch(()=>{})}
+ if(!window.Hls)await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)}).catch(()=>toast('Could not load the preview player (needs internet). Open the URL in VLC instead.'));
+ if(window.Hls&&Hls.isSupported()){HLSJS=new Hls();HLSJS.loadSource(url);HLSJS.attachMedia(v);v.play().catch(()=>{})}}
+$('#dP').onclose=()=>{HLSJS?.destroy();HLSJS=null;const v=$('#vid');v.removeAttribute('src');v.load()};$('#cP').onclick=()=>$('#dP').close();
+$('#cS').onclick=()=>$('#dS').close();$('#cL').onclick=()=>$('#dL').close();$('#cU').onclick=()=>$('#dU').close();
+
+// ---- users ----
+async function loadUsers(){const us=await api('/api/users');
+ $('#vU').innerHTML=`<div class="bar"><h2>Users</h2><button class="b p" id="addU">Add user</button></div><table><thead><tr><th>Username</th><th>Role</th><th></th></tr></thead><tbody>`+
+ us.map(u=>`<tr><td>${esc(u.username)}</td><td><select data-role="${u.id}">${ROLES.map(r=>`<option ${r===u.role?'selected':''}>${r}</option>`).join('')}</select></td>
+ <td><div class="act"><button class="b" data-pw="${u.id}">Reset password</button>${u.id!==ME.id?`<button class="b d" data-du="${u.id}">Delete</button>`:''}</div></td></tr>`).join('')+
+ `</tbody></table><p class="hint">admin: everything · operator: manage and run streams · technician: start/stop only · viewer: read-only</p>`}
+$('#vU').onclick=async e=>{if(e.target.id==='addU')return $('#dU').showModal();
+ if(e.target.dataset.du&&confirm('Delete this user?')){await api('/api/users/'+e.target.dataset.du,'DELETE');loadUsers()}
+ if(e.target.dataset.pw){const p=prompt('New password (6+ characters)');if(p){await api('/api/users/'+e.target.dataset.pw,'PUT',{password:p});toast('Password updated')}}};
+$('#vU').onchange=async e=>{if(e.target.dataset.role){try{await api('/api/users/'+e.target.dataset.role,'PUT',{role:e.target.value});toast('Role updated')}catch{}loadUsers()}};
+$('#fU').onsubmit=async e=>{e.preventDefault();const f=e.target;try{await api('/api/users','POST',{username:f.username.value,password:f.password.value,role:f.role.value});f.reset();$('#dU').close();loadUsers()}catch{}};
+function tab(v){$('#vS').hidden=v!=='S';$('#vU').hidden=v!=='U';$('#tS').classList.toggle('on',v==='S');$('#tU').classList.toggle('on',v==='U');if(v==='U')loadUsers()}
+$('#tS').onclick=()=>tab('S');$('#tU').onclick=()=>tab('U');
+$('#out').onclick=async()=>{await fetch('/api/logout',{method:'POST'});location='/login.html'};
+(async()=>{ME=await api('/api/me');$('#me').textContent=`${ME.username} (${ME.role})`;$('#tU').hidden=!can('user:manage');
+ $('#fU').role.innerHTML=ROLES.map(r=>`<option>${r}</option>`).join('');
+ loadIfs();document.addEventListener('focusin',e=>{if(e.target.getAttribute&&e.target.getAttribute('list')==='ifs')loadIfs()});
+ loadStreams();setInterval(()=>{if(!$('#vS').hidden&&!document.querySelector('dialog[open]'))loadStreams()},2500)})();
+</script></body></html>
