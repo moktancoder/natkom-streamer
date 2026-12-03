@@ -1,0 +1,21 @@
+{
+  "name": "natkom-streamer",
+  "version": "1.2.0",
+  "description": "Multi-protocol streaming relay and transcoder (UDP, MPEG-TS, RTMP, SRT, HLS) with a web GUI and role-based access. Windows and Linux.",
+  "keywords": ["streaming", "ffmpeg", "srt", "rtmp", "udp", "multicast", "hls", "relay", "transcoder"],
+  "license": "MIT",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "selftest": "node selftest.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cookie-parser": "^1.4.6",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2"
+  }
+}

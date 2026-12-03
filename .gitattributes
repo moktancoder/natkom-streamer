@@ -1,0 +1,12 @@
+# Keep line endings correct on every platform (Windows Git converts to CRLF by default, which breaks Linux shell scripts).
+*          text=auto
+*.sh       text eol=lf
+*.js       text eol=lf
+*.json     text eol=lf
+*.html     text eol=lf
+*.svg      text eol=lf
+*.md       text eol=lf
+*.cmd      text eol=crlf
+*.ps1      text eol=crlf
+*.zip      binary
+*.png      binary
