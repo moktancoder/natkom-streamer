@@ -205,7 +205,7 @@ git clone https://github.com/moktancoder/natkom-streamer.git
 ### Step 4. Install and start it as a service
 
 ```bash
-sudo bash natkom-streamer/service/install-linux.sh
+sudo bash natkom-streamer/service/install-linux.sh --host 0.0.0.0
 ```
 The installer checks Node.js and FFmpeg, creates a locked service account `natkom`, copies the program to `/opt/natkom-streamer`,
 runs `npm install`, registers a **systemd service that starts at every boot and restarts itself**, starts it, and waits until it answers.
