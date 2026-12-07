@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+
+# Runtime data: users, password hashes, login secret, streams, HLS files.  NEVER commit this.
+data/
+
+# Logs and test reports
+logs/
+*.log
+selftest-report.txt
+
+# Per-machine service settings written by the installers (ffmpeg path, port, ...)
+service/config.json
+
+# Local environment files
+.env
+.env.*
+
+# Editor / OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
