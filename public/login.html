@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sign in · Natkom Streamer</title>
+<link rel="icon" type="image/svg+xml" href="/logo.svg">
+<style>
+:root{--ink:#0f2542;--mut:#5b7191;--line:#bcd0ee;--acc:#1557c0;--acc2:#0d3f8f;--err:#c62828}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(160deg,#dcebff 0%,#f4f8ff 55%,#fff 100%);color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,sans-serif}
+form{width:min(390px,92vw);display:grid;gap:14px;background:#fff;padding:30px 30px 28px;border-radius:14px;border:1px solid #d4e0f2;border-top:5px solid var(--acc);box-shadow:0 18px 50px #0d3f8f26}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:6px}.brand img{width:48px;height:48px;display:block}
+h1{margin:0;font-size:24px;letter-spacing:-.01em;color:var(--acc2);line-height:1.15}p{margin:2px 0 0;color:var(--mut);font-size:14px}
+label{display:grid;gap:4px;font-weight:600;font-size:13px}
+input{padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:#fff;color:inherit;font:inherit}
+input:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px #1557c033}button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button{padding:11px;border:0;border-radius:6px;background:var(--acc);color:#fff;font:inherit;font-weight:600;cursor:pointer}button:hover{background:var(--acc2)}
+#e{color:var(--err);min-height:1.4em;font-size:14px}
+</style></head><body>
+<form id="f"><div class="brand"><img src="/logo.svg" alt=""><div><h1>Natkom Streamer</h1><p>Sign in to manage your streams.</p></div></div>
+<label>Username<input name="username" autocomplete="username" required autofocus></label>
+<label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+<div id="e" role="alert"></div><button>Sign in</button></form>
+<script>
+f.onsubmit=async e=>{e.preventDefault();const r=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(f)))});
+if(r.ok)location='/';else e2.textContent=(await r.json()).error};
+const e2=document.getElementById('e');
+</script></body></html>
