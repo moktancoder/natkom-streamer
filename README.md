@@ -263,6 +263,7 @@ Ubuntu's firewall (ufw) is off by default. If yours is on, or your hosting provi
 sudo ufw allow OpenSSH            # FIRST, or you will lock yourself out when ufw is enabled
 sudo ufw allow 9000/udp           # example: SRT or UDP input on port 9000
 sudo ufw allow 1935/tcp           # example: RTMP listener on port 1935
+sudo ufw allow 5131/tcp           # example: Allow Web GUI Port on 5131
 sudo ufw enable
 sudo ufw status numbered
 ```
