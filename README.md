@@ -215,7 +215,7 @@ Choose one of the two ways to reach the dashboard (you can change your mind late
 sudo bash natkom-streamer/service/install-linux.sh --https
 
 # B) Reachable from your network, encrypted with HTTPS (then also do step 6, the firewall)
-sudo bash natkom-streamer/service/install-linux.sh --https --host 0.0.0.0
+sudo bash natkom-streamer/service/install-linux.sh --https --host 0.0.0.0 --port 5131
 ```
 `--https` is recommended in both cases: it encrypts the login and the cookie, and it turns on the in-page password encryption (see [section 8](#8-security-measures)).
 Without any option the dashboard uses plain HTTP, which is only acceptable through an SSH tunnel or on the server itself.
